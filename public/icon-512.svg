@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#1e3a5f"/>
+  <!-- nodes -->
+  <circle cx="256" cy="108" r="38" fill="#3b82f6"/>
+  <circle cx="108" cy="348" r="38" fill="#22c55e"/>
+  <circle cx="404" cy="348" r="38" fill="#f97316"/>
+  <!-- edges -->
+  <line x1="256" y1="146" x2="134" y2="316" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="146" x2="378" y2="316" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="146" y1="348" x2="366" y2="348" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+  <!-- SSI label -->
+  <text x="256" y="476" font-family="system-ui,sans-serif" font-size="60" font-weight="700" fill="#e2e8f0" text-anchor="middle" letter-spacing="6">SSI</text>
+</svg>
