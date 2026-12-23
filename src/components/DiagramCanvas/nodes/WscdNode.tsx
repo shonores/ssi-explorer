@@ -53,7 +53,7 @@ export function WscdNode({ data }: { data: Record<string, unknown> }) {
       </div>
 
       <div className="mx-3 mb-2 text-center text-[8px] text-amber-600/60 italic">
-        Keys never leave this chip
+        Keys stay in the hardware
       </div>
     </div>
   );
