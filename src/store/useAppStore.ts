@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { parseDeepLink, syncUrl } from '../lib/deepLink';
 import type { AppState, ProtocolId, FlowType } from '../types';
 
 interface AppStore extends AppState {
@@ -16,11 +17,9 @@ interface AppStore extends AppState {
 }
 
 export const useAppStore = create<AppStore>((set) => ({
-  protocol: 'generic',
+  ...parseDeepLink(window.location.search),
   selectedNodeId: null,
   selectedEdgeId: null,
-  activeFlow: null,
-  activeStep: 0,
   isPlaying: false,
   legendOpen: false,
   helpOpen: false,
@@ -59,6 +58,8 @@ export const useAppStore = create<AppStore>((set) => ({
 
   clearToast: () => set({ toast: null }),
 }));
+
+useAppStore.subscribe(syncUrl);
 
 function protocolName(p: ProtocolId): string {
   const names: Record<ProtocolId, string> = {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNodes, useViewport } from '@xyflow/react';
+import { useNodes, useStore, useViewport } from '@xyflow/react';
 import { X } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { ssiNodes } from '../../data/nodes/nodes';
@@ -80,6 +80,7 @@ export function FloatingCallout() {
     : selectedNodeId;
 
   const pos = useNodeScreenPosition(anchorNodeId);
+  const canvasH = useStore(s => s.height);
 
   // For edge clicks, fall back to a simple fixed offset (no node position)
   const selectedNode = selectedNodeId ? ssiNodes.find(n => n.id === selectedNodeId) ?? null : null;
@@ -109,6 +110,11 @@ export function FloatingCallout() {
     top = 12;
   }
 
+  // Next to a node lower down, rest on the canvas bottom so the text is not cut off
+  const vertical = top > canvasH * 0.3
+    ? { bottom: 8, maxHeight: canvasH - 16 }
+    : { top, maxHeight: canvasH - top - 8 };
+
   function dismiss() {
     selectNode(null);
     selectEdge(null);
@@ -132,10 +138,9 @@ export function FloatingCallout() {
         } : {
           width: CALLOUT_W,
           left,
-          top,
+          ...vertical,
           background: '#111827',
           borderColor: '#374151',
-          maxHeight: '70vh',
           overflowY: 'auto',
         }}
       >
@@ -195,9 +200,8 @@ export function FloatingCallout() {
       } : {
         width: CALLOUT_W,
         left,
-        top,
+        ...vertical,
         background: '#111827',
-        maxHeight: '70vh',
         overflowY: 'auto',
       }}
     >
